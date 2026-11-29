@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="stylesheet" href="/css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Razmo - Streaming</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0b0d12] text-white font-sans antialiased">
+
+  <!-- Barre de navigation -->
+  <nav class="fixed top-0 w-full z-40 flex items-center justify-between px-8 py-4 bg-gradient-to-b from-black/90 to-transparent backdrop-blur-sm">
+    <div class="flex items-center gap-8">
+      <span class="text-xl font-bold tracking-wide text-white cursor-pointer" onclick="loadTrending('all')">Razmo</span>
+      <button onclick="loadTrending('all')" class="text-sm text-gray-300 hover:text-white transition">Accueil</button>
+      <button onclick="loadTrending('movie')" class="text-sm text-gray-300 hover:text-white transition">Films</button>
+      <button onclick="loadTrending('tv')" class="text-sm text-gray-300 hover:text-white transition">Séries</button>
+    </div>
+    <input id="searchInput" type="text" placeholder="Rechercher une série ou un film..."
+      onkeyup="if(event.key==='Enter') searchMedia(this.value)"
+      class="bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm focus:outline-none focus:border-white w-64 transition-all" />
+  </nav>
+
+  <!-- Bannière Hero -->
+  <header id="hero" class="relative min-h-[78vh] flex items-end px-10 pb-16 pt-24 bg-cover bg-center transition-all duration-500">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0b0d12] via-[#0b0d12]/75 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0b0d12] via-transparent to-black/40"></div>
+
+    <div class="relative z-10 max-w-2xl space-y-4">
+      <span id="heroTag" class="text-xs uppercase tracking-widest text-gray-300">CHARGEMENT...</span>
+      <h1 id="heroTitle" class="text-5xl font-extrabold leading-tight drop-shadow-lg"></h1>
+      <p id="heroMeta" class="text-sm text-gray-300 font-medium"></p>
+      <p id="heroOverview" class="text-sm text-gray-300 line-clamp-3 max-w-xl"></p>
+
+      <!-- Sélecteurs Saison / Épisode -->
+      <div id="tvControls" class="hidden flex flex-wrap items-center gap-3 pt-2">
+        <select id="seasonSelect" onchange="loadEpisodes(this.value)"
+          class="bg-black/70 border border-white/25 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-white cursor-pointer">
+        </select>
+        <select id="episodeSelect" onchange="updateMediaSource()"
+          class="bg-black/70 border border-white/25 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-white cursor-pointer">
+        </select>
+      </div>
+
+      <p id="fileStatus" class="text-xs text-gray-400 h-4"></p>
+
+      <div class="flex items-center gap-3 pt-2">
+        <button onclick="openPlayer()" class="bg-white text-black font-semibold px-6 py-2.5 rounded-lg hover:bg-gray-200 transition flex items-center gap-2">
+          ▶ Lecture
+        </button>
+        <a id="downloadBtn" href="#" target="_blank"
+           class="bg-white/15 backdrop-blur border border-white/20 text-white font-medium px-5 py-2.5 rounded-lg hover:bg-white/25 transition flex items-center gap-2 opacity-50 pointer-events-none">
+          ⬇ Télécharger
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Carrousel catalogue -->
+  <main class="px-10 pb-16 space-y-8 -mt-6 relative z-20">
+    <div>
+      <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+        Les plus regardés 
+        <span class="text-xs bg-blue-600 px-2 py-0.5 rounded font-bold">TOP 10</span>
+      </h2>
+      <div id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-4">
+        <!-- Les cartes seront injectées ici par JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Modale Lecteur Vidéo -->
+  <div id="playerModal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-6 backdrop-blur-md">
+    <button onclick="closePlayer()" class="self-end mb-4 text-sm bg-white/10 px-4 py-2 rounded-lg hover:bg-white/20 transition">✕ Fermer</button>
+    <div id="playerContainer" class="w-full max-w-5xl aspect-video rounded-xl overflow-hidden border border-white/10 bg-black shadow-2xl"></div>
+  </div>
+
+  <!-- Scripts chargés à la FIN pour que le HTML existe déjà -->
+  <script src="/js/tmdb.js"></script>
+  <script src="/js/player.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
