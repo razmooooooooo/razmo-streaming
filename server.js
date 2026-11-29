@@ -76,5 +76,5 @@ app.get('/videos/:filename', (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`✅ Serveur Goster lancé sur http://localhost:${PORT}`);
+    console.log(`✅ Serveur RAZMO lancé sur http://localhost:${PORT}`);
 });
