@@ -5,6 +5,8 @@
     "start": "node server.js"
   },
   "dependencies": {
-    "express": "^4.x.x"
+    "bcryptjs": "^3.0.3",
+    "express": "^4.x.x",
+    "express-session": "^1.19.0"
   }
 }

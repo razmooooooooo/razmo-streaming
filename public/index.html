@@ -17,9 +17,22 @@
       <button onclick="loadTrending('movie')" class="text-sm text-gray-300 hover:text-white transition">Films</button>
       <button onclick="loadTrending('tv')" class="text-sm text-gray-300 hover:text-white transition">Séries</button>
     </div>
-    <input id="searchInput" type="text" placeholder="Rechercher une série ou un film..."
-      onkeyup="if(event.key==='Enter') searchMedia(this.value)"
-      class="bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm focus:outline-none focus:border-white w-64 transition-all" />
+
+    <!-- Zone droite : recherche + espace client -->
+    <div class="flex items-center gap-4">
+      <input id="searchInput" type="text" placeholder="Rechercher une série ou un film..."
+        onkeyup="if(event.key==='Enter') searchMedia(this.value)"
+        class="bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm focus:outline-none focus:border-white w-64 transition-all" />
+
+      <!-- 👤 ESPACE CLIENT -->
+      <div class="flex items-center gap-3">
+        <span id="userGreeting" class="text-sm text-gray-300"></span>
+        <a href="/logout"
+           class="text-sm bg-white/15 backdrop-blur border border-white/20 text-white font-medium px-4 py-1.5 rounded-full hover:bg-white/25 transition">
+           Déconnexion
+        </a>
+      </div>
+    </div>
   </nav>
 
   <!-- Bannière Hero -->
@@ -75,6 +88,20 @@
     <button onclick="closePlayer()" class="self-end mb-4 text-sm bg-white/10 px-4 py-2 rounded-lg hover:bg-white/20 transition">✕ Fermer</button>
     <div id="playerContainer" class="w-full max-w-5xl aspect-video rounded-xl overflow-hidden border border-white/10 bg-black shadow-2xl"></div>
   </div>
+
+  <!-- 👤 Récupère le pseudo connecté -->
+  <script>
+    fetch('/api/me')
+      .then(r => r.json())
+      .then(data => {
+        if (data.connected) {
+          document.getElementById('userGreeting').textContent = '👤 ' + data.username;
+        } else {
+          window.location.href = '/login';
+        }
+      })
+      .catch(() => window.location.href = '/login');
+  </script>
 
   <!-- Scripts chargés à la FIN pour que le HTML existe déjà -->
   <script src="/js/tmdb.js"></script>
