@@ -195,7 +195,41 @@ app.get('/videos/:filename', requireAuth, (req, res) => {
         fs.createReadStream(filePath).pipe(res);
     }
 });
+// ===== RESET (à utiliser UNE SEULE FOIS) =====
+app.get('/reset', async (req, res) => {
+    try {
+        // Supprimer tous les anciens comptes
+        await User.deleteMany({});
+        console.log('🗑️ Tous les comptes supprimés');
 
+        // Créer ton compte admin (vérifié automatiquement)
+        const hashedPassword = await bcrypt.hash('hamza123', 10);
+        await User.create({
+            username: 'Hamza',
+            email: 'hamza.ouerdane@gmail.com',
+            password: hashedPassword,
+            verified: true,
+            token: null
+        });
+        console.log('✅ Compte Hamza créé');
+
+        res.send(`
+            <div style="font-family:Segoe UI,Arial,sans-serif;background:#0b0d12;color:#fff;text-align:center;padding:60px;">
+                <h1 style="color:#22c55e;">✅ Reset réussi !</h1>
+                <p>Tous les anciens comptes ont été supprimés.</p>
+                <p>Ton compte a été créé :</p>
+                <ul style="list-style:none;padding:0;">
+                    <li><b>Email :</b> hamza.ouerdane@gmail.com</li>
+                    <li><b>Mot de passe :</b> hamza123</li>
+                </ul>
+                <a href="/login" style="display:inline-block;margin-top:20px;background:#e50914;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:bold;">Se connecter</a>
+            </div>
+        `);
+    } catch (e) {
+        console.error('Erreur reset:', e);
+        res.send('❌ Erreur lors du reset');
+    }
+});
 app.listen(PORT, () => {
     console.log(`✅ Serveur RAZMO lancé sur http://localhost:${PORT}`);
 });
