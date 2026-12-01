@@ -6,8 +6,10 @@
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "express": "^4.x.x",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
     "express-session": "^1.19.0",
+    "mongoose": "^9.13.1",
     "nodemailer": "^10.6.2"
   }
 }
